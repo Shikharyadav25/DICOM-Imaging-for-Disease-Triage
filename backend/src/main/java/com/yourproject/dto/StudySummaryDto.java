@@ -10,6 +10,7 @@ public class StudySummaryDto {
     private String bodyPart;
     private String status;
     private String priority;
+    private Double aiScore;
 
     public StudySummaryDto() {}
 
@@ -20,6 +21,7 @@ public class StudySummaryDto {
         this.bodyPart = study.getBodyPart();
         this.status = study.getStatus();
         this.priority = study.getPriority();
+        this.aiScore = study.getAiScore();
     }
 
     public Long getId() {
@@ -68,5 +70,13 @@ public class StudySummaryDto {
 
     public void setPriority(String priority) {
         this.priority = priority;
+    }
+
+    public Double getAiScore() {
+        return aiScore;
+    }
+
+    public void setAiScore(Double aiScore) {
+        this.aiScore = aiScore;
     }
 }

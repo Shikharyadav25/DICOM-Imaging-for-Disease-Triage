@@ -39,8 +39,11 @@ public class StudyService {
         }
 
         Study study = new Study(request.getStudyUid(), request.getModality(), request.getBodyPart());
-        study.setStatus("UPLOADED");
-        study.setPriority("PENDING");
+        study.setStatus(request.getStatus() != null && !request.getStatus().trim().isEmpty() ? request.getStatus().toUpperCase() : "UPLOADED");
+        study.setPriority(request.getPriority() != null && !request.getPriority().trim().isEmpty() ? request.getPriority().toUpperCase() : "ROUTINE");
+        if (request.getAiScore() != null) {
+            study.setAiScore(request.getAiScore());
+        }
 
         Study savedStudy = studyRepository.save(study);
 
@@ -85,6 +88,24 @@ public class StudyService {
         auditLogRepository.save(new AuditLog(null, updatedStudy.getId(), "UPDATE_STATUS", "127.0.0.1"));
 
         return new StudySummaryDto(updatedStudy);
+    }
+
+    @Transactional
+    public StudyDetailDto updateStudyPriority(Long id, UpdatePriorityRequest request) {
+        if (request.getPriority() == null || request.getPriority().trim().isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Priority is required");
+        }
+
+        Study study = studyRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Study not found with id: " + id));
+
+        study.setPriority(request.getPriority().toUpperCase());
+        Study updatedStudy = studyRepository.save(study);
+
+        // Audit Log entry creation
+        auditLogRepository.save(new AuditLog(null, updatedStudy.getId(), "UPDATE_PRIORITY", "127.0.0.1"));
+
+        return new StudyDetailDto(updatedStudy);
     }
 
     @Transactional

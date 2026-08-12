@@ -1,0 +1,86 @@
+# ==========================================
+# Root .gitignore - DICOM Early Disease Triage
+# ==========================================
+
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE and Editor Files
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+
+# Backend Build & Runtime Artifacts (Gradle / Java)
+.gradle/
+build/
+backend/.gradle/
+backend/build/
+backend/bin/
+backend/out/
+backend/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Log Files
+*.log
+logs/
+
+# Database Files & Dumps
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.pgdump
+*.sql.bak
+
+# Frontend Node.js / Next.js Artifacts (frontend/)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.pnp
+frontend/.pnp.*
+frontend/.yarn/*
+!frontend/.yarn/patches
+!frontend/.yarn/plugins
+!frontend/.yarn/releases
+!frontend/.yarn/versions
+frontend/coverage/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.pnpm-debug.log*
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
+
+# Environment and Secret Files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+frontend/.env*
+backend/.env*
+
+# Temporary Files
+tmp/
+temp/
+*.swp
+*~

@@ -10,6 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/studies")
+@CrossOrigin(origins = "*")
 public class StudyController {
 
     private final StudyService studyService;
@@ -34,6 +35,14 @@ public class StudyController {
     public ResponseEntity<StudyDetailDto> getStudyById(@PathVariable Long id) {
         StudyDetailDto study = studyService.getStudyById(id);
         return ResponseEntity.ok(study);
+    }
+
+    @PatchMapping("/{id}/priority")
+    public ResponseEntity<StudyDetailDto> updateStudyPriority(
+            @PathVariable Long id,
+            @RequestBody UpdatePriorityRequest request) {
+        StudyDetailDto updated = studyService.updateStudyPriority(id, request);
+        return ResponseEntity.ok(updated);
     }
 
     @PatchMapping("/{id}/status")
