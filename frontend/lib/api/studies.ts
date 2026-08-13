@@ -4,6 +4,9 @@ export interface Study {
   modality: string;
   bodyPart?: string;
   status: string;
+  priority?: string;
+  aiScore?: number;
+  aiConfidence?: number;
   createdAt?: string;
 }
 
@@ -40,6 +43,17 @@ export async function createStudy(data: CreateStudyData): Promise<Study> {
   if (!res.ok) {
     const errorText = await res.text();
     throw new Error(errorText || "Failed to create study.");
+  }
+  return res.json();
+}
+
+export async function analyzeStudy(id: string | number): Promise<Study> {
+  const res = await fetch(`${BASE_URL}/${id}/analyze`, {
+    method: "POST",
+  });
+  if (!res.ok) {
+    const errorText = await res.text();
+    throw new Error(errorText || "Failed to analyze study.");
   }
   return res.json();
 }

@@ -53,6 +53,12 @@ public class StudyController {
         return ResponseEntity.ok(updated);
     }
 
+    @PostMapping("/{id}/analyze")
+    public ResponseEntity<StudyDetailDto> analyzeStudy(@PathVariable Long id) {
+        StudyDetailDto analyzed = studyService.analyzeStudy(id);
+        return ResponseEntity.ok(analyzed);
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<DeleteResponse> deleteStudy(@PathVariable Long id) {
         DeleteResponse response = studyService.deleteStudy(id);

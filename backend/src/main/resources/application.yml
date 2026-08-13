@@ -27,3 +27,8 @@ spring:
   jackson:
     serialization:
       WRITE_DATES_AS_TIMESTAMPS: false
+
+ai:
+  service:
+    url: ${AI_SERVICE_URL:http://localhost:8000}
+

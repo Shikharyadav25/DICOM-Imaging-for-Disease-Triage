@@ -13,6 +13,7 @@ public class StudyDetailDto {
     private String status;
     private String priority;
     private Double aiScore;
+    private Double aiConfidence;
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime createdAt;
@@ -27,6 +28,7 @@ public class StudyDetailDto {
         this.status = study.getStatus();
         this.priority = study.getPriority();
         this.aiScore = study.getAiScore();
+        this.aiConfidence = study.getAiConfidence();
         this.createdAt = study.getCreatedAt();
     }
 
@@ -84,6 +86,14 @@ public class StudyDetailDto {
 
     public void setAiScore(Double aiScore) {
         this.aiScore = aiScore;
+    }
+
+    public Double getAiConfidence() {
+        return aiConfidence;
+    }
+
+    public void setAiConfidence(Double aiConfidence) {
+        this.aiConfidence = aiConfidence;
     }
 
     public LocalDateTime getCreatedAt() {

@@ -19,14 +19,16 @@ public class StudyService {
 
     private final StudyRepository studyRepository;
     private final AuditLogRepository auditLogRepository;
+    private final AiServiceClient aiServiceClient;
 
     private static final List<String> VALID_STATUSES = Arrays.asList(
             "UPLOADED", "PROCESSING", "ANALYZED", "FAILED"
     );
 
-    public StudyService(StudyRepository studyRepository, AuditLogRepository auditLogRepository) {
+    public StudyService(StudyRepository studyRepository, AuditLogRepository auditLogRepository, AiServiceClient aiServiceClient) {
         this.studyRepository = studyRepository;
         this.auditLogRepository = auditLogRepository;
+        this.aiServiceClient = aiServiceClient;
     }
 
     @Transactional
@@ -104,6 +106,34 @@ public class StudyService {
 
         // Audit Log entry creation
         auditLogRepository.save(new AuditLog(null, updatedStudy.getId(), "UPDATE_PRIORITY", "127.0.0.1"));
+
+        return new StudyDetailDto(updatedStudy);
+    }
+
+    @Transactional
+    public StudyDetailDto analyzeStudy(Long id) {
+        Study study = studyRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Study not found with id: " + id));
+
+        // Send study image data to AI service
+        PredictionResponseDto prediction = aiServiceClient.predict(study.getStudyUid());
+
+        // Update score, confidence, priority, and status
+        if (prediction.getPriority() != null) {
+            study.setPriority(prediction.getPriority().toUpperCase());
+        }
+        if (prediction.getScore() != null) {
+            study.setAiScore(prediction.getScore());
+        }
+        if (prediction.getConfidence() != null) {
+            study.setAiConfidence(prediction.getConfidence());
+        }
+        study.setStatus("ANALYZED");
+
+        Study updatedStudy = studyRepository.save(study);
+
+        // Audit Log entry creation
+        auditLogRepository.save(new AuditLog(null, updatedStudy.getId(), "ANALYZE_STUDY", "127.0.0.1"));
 
         return new StudyDetailDto(updatedStudy);
     }
