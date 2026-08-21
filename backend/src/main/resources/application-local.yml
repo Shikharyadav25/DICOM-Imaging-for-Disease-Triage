@@ -11,9 +11,11 @@ spring:
   jpa:
     database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: update
+    defer-datasource-initialization: true
     show-sql: false
 
 ai:
   service:
     url: http://localhost:8000
+

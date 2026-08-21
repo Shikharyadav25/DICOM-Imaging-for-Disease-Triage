@@ -34,3 +34,13 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     ip_address VARCHAR(45)
 );
+
+-- Seed initial DICOM studies for local testing & interactive triage demonstration
+INSERT INTO studies (study_uid, modality, body_part, status, priority, ai_score, ai_confidence, findings_json, image_frame_id, created_at)
+VALUES 
+('1.2.840.113619.2.55.3.28311510.88421', 'CR', 'CHEST', 'ANALYZED', 'HIGH', 0.892, 0.94, '{"Infiltration":0.892,"Pneumothorax":0.420,"Effusion":0.310}', '1', CURRENT_TIMESTAMP),
+('1.2.840.113619.2.55.3.28311510.90214', 'DX', 'CHEST', 'UPLOADED', 'PENDING', NULL, NULL, NULL, '1', CURRENT_TIMESTAMP),
+('1.2.840.113619.2.55.3.28311510.33901', 'CT', 'CHEST', 'ANALYZED', 'MEDIUM', 0.584, 0.88, '{"Atelectasis":0.584,"Cardiomegaly":0.390}', '1', CURRENT_TIMESTAMP);
+
+
+

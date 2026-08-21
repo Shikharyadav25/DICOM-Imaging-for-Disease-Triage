@@ -2,7 +2,18 @@
 
 An enterprise medical imaging platform for managing DICOM study metadata, asynchronous AI triage via AWS SQS, DenseNet121 multi-label pathology classification with deterministic rule prioritization, Grad-CAM heatmap explainability, AWS HealthImaging integration, and interactive Cornerstone.js 2D chest X-ray viewing.
 
+![Chest X-Ray AI Analysis Engine & Grad-CAM Heatmap Overlay](docs/images/xray_ai_analysis.jpg)
+
+## Interface Preview
+
+| Chest X-Ray AI Analysis Engine & Grad-CAM | Clinical Triage Dashboard |
+| :---: | :---: |
+| ![Chest X-Ray AI Analysis Engine](docs/images/xray_ai_analysis.jpg) | ![Clinical Triage Dashboard](docs/images/triage_dashboard.jpg) |
+| *Cornerstone.js DICOM Viewer with DenseNet121 pathology classification & Grad-CAM heatmap overlay* | *Real-time study triage table with priority badges, multi-label findings & KPI metrics* |
+
 ## Architecture Overview
+
+![System Architecture & Data Flow](docs/images/architecture_flow.jpg)
 
 ```
                    +------------------------------------------------------+
