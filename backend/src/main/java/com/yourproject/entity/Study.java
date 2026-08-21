@@ -33,6 +33,18 @@ public class Study {
     @Column(name = "ai_confidence")
     private Double aiConfidence;
 
+    @Column(name = "findings_json", columnDefinition = "TEXT")
+    private String findingsJson;
+
+    @Column(name = "gradcam_image", columnDefinition = "TEXT")
+    private String gradcamImage;
+
+    @Column(name = "image_frame_id", length = 255)
+    private String imageFrameId;
+
+    @Column(name = "datastore_id", length = 255)
+    private String datastoreId;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime createdAt;
@@ -130,6 +142,38 @@ public class Study {
 
     public void setAiConfidence(Double aiConfidence) {
         this.aiConfidence = aiConfidence;
+    }
+
+    public String getFindingsJson() {
+        return findingsJson;
+    }
+
+    public void setFindingsJson(String findingsJson) {
+        this.findingsJson = findingsJson;
+    }
+
+    public String getGradcamImage() {
+        return gradcamImage;
+    }
+
+    public void setGradcamImage(String gradcamImage) {
+        this.gradcamImage = gradcamImage;
+    }
+
+    public String getImageFrameId() {
+        return imageFrameId;
+    }
+
+    public void setImageFrameId(String imageFrameId) {
+        this.imageFrameId = imageFrameId;
+    }
+
+    public String getDatastoreId() {
+        return datastoreId;
+    }
+
+    public void setDatastoreId(String datastoreId) {
+        this.datastoreId = datastoreId;
     }
 
     public LocalDateTime getCreatedAt() {

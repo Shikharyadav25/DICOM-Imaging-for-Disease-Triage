@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
   application:
@@ -31,4 +31,20 @@ spring:
 ai:
   service:
     url: ${AI_SERVICE_URL:http://localhost:8000}
+
+aws:
+  region: ${AWS_REGION:us-east-1}
+  healthimaging:
+    datastore-id: ${HEALTHIMAGING_DATASTORE_ID:}
+  s3:
+    staging-bucket: ${S3_STAGING_BUCKET_NAME:}
+  cognito:
+    user-pool-id: ${COGNITO_USER_POOL_ID:}
+    app-client-id: ${COGNITO_APP_CLIENT_ID:}
+  sqs:
+    inference-queue-url: ${SQS_INFERENCE_QUEUE_URL:}
+  credentials:
+    access-key-id: ${AWS_ACCESS_KEY_ID:}
+    secret-access-key: ${AWS_SECRET_ACCESS_KEY:}
+
 

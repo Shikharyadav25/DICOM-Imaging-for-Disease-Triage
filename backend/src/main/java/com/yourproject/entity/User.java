@@ -17,8 +17,8 @@ public class User {
     @Column(nullable = false, unique = true, length = 255)
     private String email;
 
-    @Column(name = "password_hash", nullable = false, length = 255)
-    private String passwordHash;
+    @Column(name = "cognito_sub", unique = true, length = 255)
+    private String cognitoSub;
 
     @Column(nullable = false, length = 30)
     private String role;
@@ -31,10 +31,16 @@ public class User {
 
     public User() {}
 
-    public User(String name, String email, String passwordHash, String role) {
+    public User(String name, String email, String role) {
         this.name = name;
         this.email = email;
-        this.passwordHash = passwordHash;
+        this.role = role;
+    }
+
+    public User(String name, String email, String cognitoSub, String role) {
+        this.name = name;
+        this.email = email;
+        this.cognitoSub = cognitoSub;
         this.role = role;
     }
 
@@ -73,12 +79,12 @@ public class User {
         this.email = email;
     }
 
-    public String getPasswordHash() {
-        return passwordHash;
+    public String getCognitoSub() {
+        return cognitoSub;
     }
 
-    public void setPasswordHash(String passwordHash) {
-        this.passwordHash = passwordHash;
+    public void setCognitoSub(String cognitoSub) {
+        this.cognitoSub = cognitoSub;
     }
 
     public String getRole() {

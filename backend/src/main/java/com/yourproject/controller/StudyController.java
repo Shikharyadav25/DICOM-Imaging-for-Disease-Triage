@@ -1,8 +1,11 @@
 package com.yourproject.controller;
 
 import com.yourproject.dto.*;
+import com.yourproject.entity.AuditLog;
 import com.yourproject.service.StudyService;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -53,10 +56,45 @@ public class StudyController {
         return ResponseEntity.ok(updated);
     }
 
+    /**
+     * Decoupled asynchronous analysis trigger. Returns 202 Accepted with study in PROCESSING state.
+     */
     @PostMapping("/{id}/analyze")
     public ResponseEntity<StudyDetailDto> analyzeStudy(@PathVariable Long id) {
         StudyDetailDto analyzed = studyService.analyzeStudy(id);
-        return ResponseEntity.ok(analyzed);
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(analyzed);
+    }
+
+    /**
+     * Internal callback endpoint called by FastAPI SQS worker once inference completes.
+     */
+    @PostMapping("/{id}/inference-callback")
+    public ResponseEntity<StudyDetailDto> handleInferenceCallback(
+            @PathVariable Long id,
+            @RequestBody InferenceCallbackRequest request) {
+        StudyDetailDto updated = studyService.handleInferenceCallback(id, request);
+        return ResponseEntity.ok(updated);
+    }
+
+    /**
+     * Retrieves binary image frame from AWS HealthImaging for Cornerstone.js viewer.
+     */
+    @GetMapping("/{id}/frame")
+    public ResponseEntity<byte[]> getStudyFrame(@PathVariable Long id) {
+        byte[] frameData = studyService.getStudyFrame(id);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"study-" + id + "-frame.dcm\"")
+                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .body(frameData);
+    }
+
+    /**
+     * Retrieves full audit trail for the study (including VIEW and WRITE events).
+     */
+    @GetMapping("/{id}/audit-logs")
+    public ResponseEntity<List<AuditLog>> getStudyAuditLogs(@PathVariable Long id) {
+        List<AuditLog> auditLogs = studyService.getStudyAuditLogs(id);
+        return ResponseEntity.ok(auditLogs);
     }
 
     @DeleteMapping("/{id}")
@@ -65,3 +103,4 @@ public class StudyController {
         return ResponseEntity.ok(response);
     }
 }
+

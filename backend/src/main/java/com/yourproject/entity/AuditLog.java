@@ -20,6 +20,9 @@ public class AuditLog {
     @Column(nullable = false, length = 50)
     private String action;
 
+    @Column(name = "resource_type", nullable = false, length = 50)
+    private String resourceType = "STUDY";
+
     @Column(nullable = false)
     private LocalDateTime timestamp;
 
@@ -32,12 +35,26 @@ public class AuditLog {
         this.userId = userId;
         this.studyId = studyId;
         this.action = action;
+        this.resourceType = "STUDY";
+        this.ipAddress = ipAddress;
+    }
+
+    public AuditLog(Long userId, Long studyId, String action, String resourceType, String ipAddress) {
+        this.userId = userId;
+        this.studyId = studyId;
+        this.action = action;
+        this.resourceType = resourceType != null ? resourceType : "STUDY";
         this.ipAddress = ipAddress;
     }
 
     @PrePersist
     protected void onCreate() {
-        this.timestamp = LocalDateTime.now();
+        if (this.timestamp == null) {
+            this.timestamp = LocalDateTime.now();
+        }
+        if (this.resourceType == null) {
+            this.resourceType = "STUDY";
+        }
     }
 
     // Getters and Setters
@@ -71,6 +88,14 @@ public class AuditLog {
 
     public void setAction(String action) {
         this.action = action;
+    }
+
+    public String getResourceType() {
+        return resourceType;
+    }
+
+    public void setResourceType(String resourceType) {
+        this.resourceType = resourceType;
     }
 
     public LocalDateTime getTimestamp() {
